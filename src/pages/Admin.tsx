@@ -7,6 +7,8 @@ import { AlbumSearchModal } from '@/components/AlbumSearchModal';
 import { ResetPasswordModal } from '@/components/ResetPasswordModal';
 import { ScheduleAlbumModal } from '@/components/ScheduleAlbumModal';
 import { ScheduleListSection } from '@/components/ScheduleListSection';
+import { AlbumImportPanel } from '@/components/AlbumImportPanel';
+import { StarterLikesPanel } from '@/components/StarterLikesPanel';
 import { EditScheduleModal } from '@/components/EditScheduleModal';
 import { ScheduledAlbum } from '@/lib/services/scheduledAlbumService';
 import { getLocalDateString, formatScheduledDate } from '@/lib/dateUtils';
@@ -237,6 +239,19 @@ const Admin = () => {
           />
         </div>
         
+        <div className="bg-card rounded-xl shadow-sm border overflow-hidden">
+          <AlbumImportPanel
+            onImported={() => {
+              fetchScheduledAlbums({ force: true });
+              fetchScheduledSongs(today, { force: true });
+            }}
+          />
+        </div>
+
+        <div className="bg-card rounded-xl shadow-sm border overflow-hidden empty:hidden">
+          <StarterLikesPanel />
+        </div>
+
         {/* Today's Album Section - Read Only */}
         <div className="bg-card rounded-xl shadow-sm border overflow-hidden">
           <div className="px-6 py-4 border-b bg-muted/40">

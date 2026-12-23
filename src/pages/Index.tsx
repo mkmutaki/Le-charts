@@ -3,6 +3,8 @@ import { useSongStore, useVotingStore, useWeekendStore } from '@/lib/store';
 import { Navbar } from '@/components/Navbar';
 import { ScheduledSongCard } from '@/components/ScheduledSongCard';
 import { EmptyState } from '@/components/EmptyState';
+import { WeeklyAlbumChart } from '@/components/WeeklyAlbumChart';
+import { getStarterLikeSettings } from '@/lib/services/starterLikesService';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { clearSongsCache } from '@/lib/serviceWorker';
@@ -26,6 +28,8 @@ const Index = () => {
     fetchBracketTracks,
     fetchSundayFinalists,
     fetchWeeklyChampions,
+    weeklyAlbums,
+    fetchWeeklyAlbums,
     clearWeekendVotingData,
     isLoadingBracket,
     isLoadingFinalists,
@@ -36,13 +40,20 @@ const Index = () => {
   const [isBootstrapping, setIsBootstrapping] = useState(true);
   const [isManualLoading, setIsManualLoading] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [hasStarterLikes, setHasStarterLikes] = useState(false);
   const hasFetchedRef = useRef(false);
   const refreshIntervalRef = useRef<number | null>(null);
 
   const loadDataForDate = useCallback(
     async (date: string, options: { force?: boolean } = {}) => {
       const mode = resolveWeekendMode(date);
-      await fetchWeeklyChampions(date, options);
+      await Promise.all([
+        fetchWeeklyChampions(date, options),
+        fetchWeeklyAlbums(date),
+        getStarterLikeSettings().then((settings) =>
+          setHasStarterLikes(Boolean(settings?.enabled))
+        ),
+      ]);
 
       if (mode === 'weekday') {
         clearWeekendVotingData();
@@ -58,6 +69,7 @@ const Index = () => {
     [
       resolveWeekendMode,
       fetchWeeklyChampions,
+      fetchWeeklyAlbums,
       clearWeekendVotingData,
       fetchScheduledSongs,
       fetchBracketTracks,
@@ -221,6 +233,8 @@ const Index = () => {
       <Navbar />
 
       <main className="max-w-3xl mx-auto px-4 py-8 md:py-12">
+        <WeeklyAlbumChart albums={weeklyAlbums} />
+
         <div className="mb-8 md:mb-12">
           <div className="flex flex-row md:items-end justify-between gap-4 mb-6">
             <div>
@@ -268,6 +282,11 @@ const Index = () => {
             </div>
           ) : displaySongs.length > 0 ? (
             <div className="space-y-3 md:space-y-4">
+              {hasStarterLikes && (
+                <p className="text-xs text-muted-foreground">
+                  Like counts include a few starter likes added by LeCharts.
+                </p>
+              )}
               {displaySongs.map((song, index) => (
                 <ScheduledSongCard key={song.id} song={song} rank={index + 1} />
               ))}

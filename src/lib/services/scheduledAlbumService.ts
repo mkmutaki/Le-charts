@@ -58,6 +58,7 @@ export interface ScheduleTrackData {
   artworkUrl?: string;
   previewUrl?: string;
   spotifyUrl?: string;
+  popularity?: number;
 }
 
 /**
@@ -129,6 +130,7 @@ export async function scheduleAlbum(
       artwork_url: track.artworkUrl ?? null,
       preview_url: track.previewUrl ?? null,
       spotify_url: track.spotifyUrl ?? null,
+      ...(track.popularity === undefined ? {} : { popularity: track.popularity }),
     }));
     
     const { error: tracksError } = await supabase

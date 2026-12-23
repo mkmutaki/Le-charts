@@ -1,0 +1,921 @@
+{
+ "start": "2026-12-28",
+ "end": "2027-04-06",
+ "albumsPlayed": 72,
+ "likes": {
+  "starter": 13956,
+  "visitors": 7241
+ },
+ "weeks": [
+  {
+   "week": "2026-12-28",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 147,
+     "album": "Thriller",
+     "artist": "Michael Jackson",
+     "date": "2026-12-28",
+     "genre": "Pop"
+    },
+    {
+     "rank": 2,
+     "score": 134,
+     "album": "DeBÍ TiRAR MáS FOToS",
+     "artist": "Bad Bunny",
+     "date": "2027-01-01",
+     "genre": "Latin"
+    },
+    {
+     "rank": 3,
+     "score": 128,
+     "album": "TYLA",
+     "artist": "Tyla",
+     "date": "2026-12-31",
+     "genre": "Afrobeats"
+    },
+    {
+     "rank": 4,
+     "score": 117,
+     "album": "The Art of Loving",
+     "artist": "Olivia Dean",
+     "date": "2026-12-30",
+     "genre": "R&B"
+    },
+    {
+     "rank": 5,
+     "score": 105,
+     "album": "The Great Divide",
+     "artist": "Noah Kahan",
+     "date": "2026-12-29",
+     "genre": "Rock"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 42,
+     "song": "NUEVAYoL",
+     "artist": "Bad Bunny"
+    },
+    {
+     "rank": 2,
+     "likes": 38,
+     "song": "Porch Light",
+     "artist": "Noah Kahan"
+    },
+    {
+     "rank": 3,
+     "likes": 24,
+     "song": "Beat It",
+     "artist": "Michael Jackson"
+    }
+   ]
+  },
+  {
+   "week": "2027-01-04",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 172,
+     "album": "The Life of a Showgirl",
+     "artist": "Taylor Swift",
+     "date": "2027-01-08",
+     "genre": "Pop"
+    },
+    {
+     "rank": 2,
+     "score": 151,
+     "album": "Rumours",
+     "artist": "Fleetwood Mac",
+     "date": "2027-01-04",
+     "genre": "Rock"
+    },
+    {
+     "rank": 3,
+     "score": 129,
+     "album": "MUTT",
+     "artist": "Leon Thomas",
+     "date": "2027-01-05",
+     "genre": "R&B"
+    },
+    {
+     "rank": 4,
+     "score": 127,
+     "album": "ARIRANG",
+     "artist": "BTS",
+     "date": "2027-01-06",
+     "genre": "K-Pop"
+    },
+    {
+     "rank": 5,
+     "score": 105,
+     "album": "BRAT",
+     "artist": "Charli xcx",
+     "date": "2027-01-07",
+     "genre": "Electronic"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 41,
+     "song": "The Fate of Ophelia",
+     "artist": "Taylor Swift"
+    },
+    {
+     "rank": 2,
+     "likes": 31,
+     "song": "Opalite",
+     "artist": "Taylor Swift"
+    },
+    {
+     "rank": 3,
+     "likes": 31,
+     "song": "Go Your Own Way",
+     "artist": "Fleetwood Mac"
+    }
+   ]
+  },
+  {
+   "week": "2027-01-11",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 132,
+     "album": "21",
+     "artist": "Adele",
+     "date": "2027-01-11",
+     "genre": "Pop"
+    },
+    {
+     "rank": 2,
+     "score": 128,
+     "album": "CHROMAKOPIA",
+     "artist": "Tyler, The Creator",
+     "date": "2027-01-12",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 3,
+     "score": 116,
+     "album": "SOS",
+     "artist": "SZA",
+     "date": "2027-01-15",
+     "genre": "R&B"
+    },
+    {
+     "rank": 4,
+     "score": 107,
+     "album": "MAÑANA SERÁ BONITO",
+     "artist": "KAROL G",
+     "date": "2027-01-13",
+     "genre": "Latin"
+    },
+    {
+     "rank": 5,
+     "score": 104,
+     "album": "Unreal Unearth",
+     "artist": "Hozier",
+     "date": "2027-01-14",
+     "genre": "Rock"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 41,
+     "song": "PROVENZA",
+     "artist": "KAROL G"
+    },
+    {
+     "rank": 2,
+     "likes": 39,
+     "song": "Someone Like You",
+     "artist": "Adele"
+    },
+    {
+     "rank": 3,
+     "likes": 32,
+     "song": "TQG",
+     "artist": "KAROL G & Shakira"
+    }
+   ]
+  },
+  {
+   "week": "2027-01-18",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 150,
+     "album": "Purple Rain",
+     "artist": "Prince & The Revolution",
+     "date": "2027-01-20",
+     "genre": "R&B"
+    },
+    {
+     "rank": 2,
+     "score": 140,
+     "album": "Short n' Sweet",
+     "artist": "Sabrina Carpenter",
+     "date": "2027-01-22",
+     "genre": "Pop"
+    },
+    {
+     "rank": 3,
+     "score": 123,
+     "album": "Nevermind",
+     "artist": "Nirvana",
+     "date": "2027-01-18",
+     "genre": "Rock"
+    },
+    {
+     "rank": 4,
+     "score": 119,
+     "album": "Dandelion",
+     "artist": "Ella Langley",
+     "date": "2027-01-19",
+     "genre": "Country"
+    },
+    {
+     "rank": 5,
+     "score": 116,
+     "album": "Love, Damini",
+     "artist": "Burna Boy",
+     "date": "2027-01-21",
+     "genre": "Afrobeats"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 29,
+     "song": "Choosin' Texas",
+     "artist": "Ella Langley"
+    },
+    {
+     "rank": 2,
+     "likes": 28,
+     "song": "Purple Rain",
+     "artist": "Prince & The Revolution"
+    },
+    {
+     "rank": 3,
+     "likes": 27,
+     "song": "Please Please Please",
+     "artist": "Sabrina Carpenter"
+    }
+   ]
+  },
+  {
+   "week": "2027-01-25",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 146,
+     "album": "BORN PINK",
+     "artist": "BLACKPINK",
+     "date": "2027-01-27",
+     "genre": "K-Pop"
+    },
+    {
+     "rank": 2,
+     "score": 137,
+     "album": "Abbey Road (2019 Mix)",
+     "artist": "The Beatles",
+     "date": "2027-01-25",
+     "genre": "Rock"
+    },
+    {
+     "rank": 3,
+     "score": 137,
+     "album": "GNX",
+     "artist": "Kendrick Lamar",
+     "date": "2027-01-29",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 4,
+     "score": 117,
+     "album": "Gemini Rights",
+     "artist": "Steve Lacy",
+     "date": "2027-01-26",
+     "genre": "R&B"
+    },
+    {
+     "rank": 5,
+     "score": 105,
+     "album": "the record",
+     "artist": "boygenius",
+     "date": "2027-01-28",
+     "genre": "Indie"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 31,
+     "song": "luther",
+     "artist": "Kendrick Lamar"
+    },
+    {
+     "rank": 2,
+     "likes": 29,
+     "song": "Shut Down",
+     "artist": "BLACKPINK"
+    },
+    {
+     "rank": 3,
+     "likes": 28,
+     "song": "Mercury",
+     "artist": "Steve Lacy"
+    }
+   ]
+  },
+  {
+   "week": "2027-02-01",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 132,
+     "album": "HIT ME HARD AND SOFT",
+     "artist": "Billie Eilish",
+     "date": "2027-02-05",
+     "genre": "Pop"
+    },
+    {
+     "rank": 2,
+     "score": 121,
+     "album": "The Eminem Show",
+     "artist": "Eminem",
+     "date": "2027-02-01",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 3,
+     "score": 116,
+     "album": "Zach Bryan",
+     "artist": "Zach Bryan",
+     "date": "2027-02-02",
+     "genre": "Country"
+    },
+    {
+     "rank": 4,
+     "score": 116,
+     "album": "LUX",
+     "artist": "ROSALÍA",
+     "date": "2027-02-04",
+     "genre": "Latin"
+    },
+    {
+     "rank": 5,
+     "score": 110,
+     "album": "Bewitched",
+     "artist": "Laufey",
+     "date": "2027-02-03",
+     "genre": "Indie"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 34,
+     "song": "La Perla",
+     "artist": "ROSALÍA & Yahritza Y Su Esencia"
+    },
+    {
+     "rank": 2,
+     "likes": 32,
+     "song": "WILDFLOWER",
+     "artist": "Billie Eilish"
+    },
+    {
+     "rank": 3,
+     "likes": 24,
+     "song": "BIRDS OF A FEATHER",
+     "artist": "Billie Eilish"
+    }
+   ]
+  },
+  {
+   "week": "2027-02-08",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 177,
+     "album": "Whitney Houston",
+     "artist": "Whitney Houston",
+     "date": "2027-02-10",
+     "genre": "Pop"
+    },
+    {
+     "rank": 2,
+     "score": 139,
+     "album": "Born in the Wild",
+     "artist": "Tems",
+     "date": "2027-02-11",
+     "genre": "Afrobeats"
+    },
+    {
+     "rank": 3,
+     "score": 135,
+     "album": "Confessions (Expanded Edition)",
+     "artist": "USHER",
+     "date": "2027-02-08",
+     "genre": "R&B"
+    },
+    {
+     "rank": 4,
+     "score": 127,
+     "album": "COWBOY CARTER",
+     "artist": "Beyoncé",
+     "date": "2027-02-12",
+     "genre": "Country"
+    },
+    {
+     "rank": 5,
+     "score": 100,
+     "album": "Submarine",
+     "artist": "The Marías",
+     "date": "2027-02-09",
+     "genre": "Indie"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 41,
+     "song": "Yeah! (feat. Lil Jon & Ludacris)",
+     "artist": "USHER"
+    },
+    {
+     "rank": 2,
+     "likes": 39,
+     "song": "JOLENE",
+     "artist": "Beyoncé"
+    },
+    {
+     "rank": 3,
+     "likes": 35,
+     "song": "16 CARRIAGES",
+     "artist": "Beyoncé"
+    }
+   ]
+  },
+  {
+   "week": "2027-02-15",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 153,
+     "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
+     "artist": "KPop Demon Hunters Cast, HUNTR/X & Saja Boys",
+     "date": "2027-02-19",
+     "genre": "K-Pop"
+    },
+    {
+     "rank": 2,
+     "score": 138,
+     "album": "CRASH",
+     "artist": "Kehlani",
+     "date": "2027-02-17",
+     "genre": "R&B"
+    },
+    {
+     "rank": 3,
+     "score": 133,
+     "album": "The Secret of Us",
+     "artist": "Gracie Abrams",
+     "date": "2027-02-18",
+     "genre": "Indie"
+    },
+    {
+     "rank": 4,
+     "score": 122,
+     "album": "OCTANE",
+     "artist": "Don Toliver",
+     "date": "2027-02-16",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 5,
+     "score": 119,
+     "album": "The Dark Side of the Moon",
+     "artist": "Pink Floyd",
+     "date": "2027-02-15",
+     "genre": "Rock"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 34,
+     "song": "Body",
+     "artist": "Don Toliver"
+    },
+    {
+     "rank": 2,
+     "likes": 33,
+     "song": "Secondhand (feat. Rema)",
+     "artist": "Don Toliver"
+    },
+    {
+     "rank": 3,
+     "likes": 23,
+     "song": "I Love You, I'm Sorry",
+     "artist": "Gracie Abrams"
+    }
+   ]
+  },
+  {
+   "week": "2027-02-22",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 127,
+     "album": "KARMA",
+     "artist": "Stray Kids",
+     "date": "2027-02-25",
+     "genre": "K-Pop"
+    },
+    {
+     "rank": 2,
+     "score": 126,
+     "album": "I’m The Problem",
+     "artist": "Morgan Wallen",
+     "date": "2027-02-26",
+     "genre": "Country"
+    },
+    {
+     "rank": 3,
+     "score": 115,
+     "album": "Back to Black",
+     "artist": "Amy Winehouse",
+     "date": "2027-02-22",
+     "genre": "R&B"
+    },
+    {
+     "rank": 4,
+     "score": 115,
+     "album": "TIMELESS",
+     "artist": "KAYTRANADA",
+     "date": "2027-02-24",
+     "genre": "Electronic"
+    },
+    {
+     "rank": 5,
+     "score": 108,
+     "album": "GÉNESIS",
+     "artist": "Peso Pluma",
+     "date": "2027-02-23",
+     "genre": "Latin"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 34,
+     "song": "CEREMONY",
+     "artist": "Stray Kids"
+    },
+    {
+     "rank": 2,
+     "likes": 33,
+     "song": "You Know I'm No Good",
+     "artist": "Amy Winehouse"
+    },
+    {
+     "rank": 3,
+     "likes": 32,
+     "song": "Rehab",
+     "artist": "Amy Winehouse"
+    }
+   ]
+  },
+  {
+   "week": "2027-03-01",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 144,
+     "album": "Back In Black",
+     "artist": "AC/DC",
+     "date": "2027-03-01",
+     "genre": "Rock"
+    },
+    {
+     "rank": 2,
+     "score": 136,
+     "album": "Harry's House",
+     "artist": "Harry Styles",
+     "date": "2027-03-05",
+     "genre": "Pop"
+    },
+    {
+     "rank": 3,
+     "score": 132,
+     "album": "The Miseducation of Lauryn Hill",
+     "artist": "Lauryn Hill",
+     "date": "2027-03-03",
+     "genre": "R&B"
+    },
+    {
+     "rank": 4,
+     "score": 126,
+     "album": "HEIS",
+     "artist": "Rema",
+     "date": "2027-03-04",
+     "genre": "Afrobeats"
+    },
+    {
+     "rank": 5,
+     "score": 105,
+     "album": "Did you know that there's a tunnel under Ocean Blvd",
+     "artist": "Lana Del Rey",
+     "date": "2027-03-02",
+     "genre": "Indie"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 46,
+     "song": "Back In Black",
+     "artist": "AC/DC"
+    },
+    {
+     "rank": 2,
+     "likes": 44,
+     "song": "As It Was",
+     "artist": "Harry Styles"
+    },
+    {
+     "rank": 3,
+     "likes": 40,
+     "song": "Can't Take My Eyes Off of You (I Love You Baby)",
+     "artist": "Lauryn Hill"
+    }
+   ]
+  },
+  {
+   "week": "2027-03-08",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 145,
+     "album": "Hotel California",
+     "artist": "Eagles",
+     "date": "2027-03-08",
+     "genre": "Rock"
+    },
+    {
+     "rank": 2,
+     "score": 136,
+     "album": "UTOPIA",
+     "artist": "Travis Scott",
+     "date": "2027-03-09",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 3,
+     "score": 131,
+     "album": "Armageddon - The 1st Album",
+     "artist": "aespa",
+     "date": "2027-03-10",
+     "genre": "K-Pop"
+    },
+    {
+     "rank": 4,
+     "score": 127,
+     "album": "eternal sunshine",
+     "artist": "Ariana Grande",
+     "date": "2027-03-12",
+     "genre": "Pop"
+    },
+    {
+     "rank": 5,
+     "score": 124,
+     "album": "Charm",
+     "artist": "Clairo",
+     "date": "2027-03-11",
+     "genre": "Indie"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 49,
+     "song": "Hotel California",
+     "artist": "Eagles"
+    },
+    {
+     "rank": 2,
+     "likes": 44,
+     "song": "we can't be friends (wait for your love)",
+     "artist": "Ariana Grande"
+    },
+    {
+     "rank": 3,
+     "likes": 30,
+     "song": "Supernova",
+     "artist": "aespa"
+    }
+   ]
+  },
+  {
+   "week": "2027-03-15",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 173,
+     "album": "ICEMAN",
+     "artist": "Drake",
+     "date": "2027-03-19",
+     "genre": "Hip-Hop"
+    },
+    {
+     "rank": 2,
+     "score": 150,
+     "album": "Come On Over",
+     "artist": "Shania Twain",
+     "date": "2027-03-15",
+     "genre": "Country"
+    },
+    {
+     "rank": 3,
+     "score": 129,
+     "album": "Actual Life 3 (January 1 - September 9 2022)",
+     "artist": "Fred again..",
+     "date": "2027-03-18",
+     "genre": "Electronic"
+    },
+    {
+     "rank": 4,
+     "score": 124,
+     "album": "The Year I Turned 21",
+     "artist": "Ayra Starr",
+     "date": "2027-03-17",
+     "genre": "Afrobeats"
+    },
+    {
+     "rank": 5,
+     "score": 117,
+     "album": "Even In Arcadia",
+     "artist": "Sleep Token",
+     "date": "2027-03-16",
+     "genre": "Rock"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 42,
+     "song": "Emergence",
+     "artist": "Sleep Token"
+    },
+    {
+     "rank": 2,
+     "likes": 38,
+     "song": "Janice STFU",
+     "artist": "Drake"
+    },
+    {
+     "rank": 3,
+     "likes": 36,
+     "song": "Man! I Feel Like a Woman!",
+     "artist": "Shania Twain"
+    }
+   ]
+  },
+  {
+   "week": "2027-03-22",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 144,
+     "album": "Hurry Up Tomorrow",
+     "artist": "The Weeknd",
+     "date": "2027-03-26",
+     "genre": "R&B"
+    },
+    {
+     "rank": 2,
+     "score": 134,
+     "album": "Jagged Little Pill (2015 Remaster)",
+     "artist": "Alanis Morissette",
+     "date": "2027-03-24",
+     "genre": "Rock"
+    },
+    {
+     "rank": 3,
+     "score": 131,
+     "album": "Cosa Nuestra",
+     "artist": "Rauw Alejandro",
+     "date": "2027-03-25",
+     "genre": "Latin"
+    },
+    {
+     "rank": 4,
+     "score": 114,
+     "album": "The Land Is Inhospitable and So Are We",
+     "artist": "Mitski",
+     "date": "2027-03-23",
+     "genre": "Indie"
+    },
+    {
+     "rank": 5,
+     "score": 111,
+     "album": "Discovery",
+     "artist": "Daft Punk",
+     "date": "2027-03-22",
+     "genre": "Electronic"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 43,
+     "song": "Timeless",
+     "artist": "The Weeknd & Playboi Carti"
+    },
+    {
+     "rank": 2,
+     "likes": 35,
+     "song": "You Oughta Know",
+     "artist": "Alanis Morissette"
+    },
+    {
+     "rank": 3,
+     "likes": 27,
+     "song": "Bug Like an Angel",
+     "artist": "Mitski"
+    }
+   ]
+  },
+  {
+   "week": "2027-03-29",
+   "albums": [
+    {
+     "rank": 1,
+     "score": 141,
+     "album": "111XPANTIA",
+     "artist": "Fuerza Regida",
+     "date": "2027-04-01",
+     "genre": "Latin"
+    },
+    {
+     "rank": 2,
+     "score": 126,
+     "album": "you seem pretty sad for a girl so in love",
+     "artist": "Olivia Rodrigo",
+     "date": "2027-04-02",
+     "genre": "Pop"
+    },
+    {
+     "rank": 3,
+     "score": 123,
+     "album": "Morayo",
+     "artist": "Wizkid",
+     "date": "2027-03-30",
+     "genre": "Afrobeats"
+    },
+    {
+     "rank": 4,
+     "score": 120,
+     "album": "Hybrid Theory",
+     "artist": "LINKIN PARK",
+     "date": "2027-03-29",
+     "genre": "Rock"
+    },
+    {
+     "rank": 5,
+     "score": 112,
+     "album": "Cloud 9",
+     "artist": "Megan Moroney",
+     "date": "2027-03-31",
+     "genre": "Country"
+    }
+   ],
+   "songs": [
+    {
+     "rank": 1,
+     "likes": 28,
+     "song": "drop dead",
+     "artist": "Olivia Rodrigo"
+    },
+    {
+     "rank": 2,
+     "likes": 28,
+     "song": "One Step Closer",
+     "artist": "LINKIN PARK"
+    },
+    {
+     "rank": 3,
+     "likes": 28,
+     "song": "Slow (feat. Anais Cardot)",
+     "artist": "Wizkid"
+    }
+   ]
+  }
+ ]
+}
