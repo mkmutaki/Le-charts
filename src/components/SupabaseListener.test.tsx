@@ -22,6 +22,7 @@ const { supabaseMock, storeMocks } = vi.hoisted(() => {
       auth: {
         getSession: vi.fn(),
         onAuthStateChange: vi.fn(),
+        signOut: vi.fn().mockResolvedValue({ error: null }),
       },
     },
     storeMocks: {
@@ -73,6 +74,31 @@ describe('SupabaseListener', () => {
       expect(storeMocks.songStore.fetchScheduledSongs).toHaveBeenCalledTimes(1);
       expect(storeMocks.votingStore.getUserVotedScheduledTrack).toHaveBeenCalledTimes(1);
     });
+  });
+
+  it('forgets a remembered user whose session has ended', async () => {
+    supabaseMock.auth.getSession.mockResolvedValueOnce({ data: { session: null }, error: null });
+
+    render(<SupabaseListener />);
+
+    await waitFor(() => {
+      expect(storeMocks.authStore.setCurrentUser).toHaveBeenCalledWith(null);
+    });
+  });
+
+  it('signs out an account that is not an admin', async () => {
+    supabaseMock.auth.getSession.mockResolvedValueOnce({
+      data: { session: { user: { id: 'visitor-1' } } },
+      error: null,
+    });
+    supabaseMock.rpc.mockResolvedValueOnce({ data: false, error: null });
+
+    render(<SupabaseListener />);
+
+    await waitFor(() => {
+      expect(supabaseMock.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+    });
+    expect(storeMocks.authStore.setCurrentUser).not.toHaveBeenCalled();
   });
 
   it('hydrates authenticated session and checks admin status', async () => {

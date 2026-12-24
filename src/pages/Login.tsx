@@ -1,54 +1,20 @@
 
-import { useState, useEffect } from 'react';
-import { Navigate, useNavigate, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/lib/store';
-import { Mail, Lock, LogIn, KeyRound } from 'lucide-react';
+import { Mail, Lock, LogIn } from 'lucide-react';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const navigate = useNavigate();
-  const { currentUser, checkAdminStatus } = useAuthStore();
+  const currentUser = useAuthStore((state) => state.currentUser);
   
-  // Check admin status on mount and when currentUser changes
-  useEffect(() => {
-    const verifyAdmin = async () => {
-      setIsCheckingAdmin(true);
-      
-      if (!currentUser) {
-        setIsAdmin(false);
-        setIsCheckingAdmin(false);
-        return;
-      }
-      
-      try {
-        const adminStatus = await checkAdminStatus();
-        setIsAdmin(adminStatus);
-      } catch (error) {
-        console.error('Error verifying admin status:', error);
-        setIsAdmin(false);
-      } finally {
-        setIsCheckingAdmin(false);
-      }
-    };
-    
-    verifyAdmin();
-  }, [currentUser, checkAdminStatus]);
-  
-  // Redirect based on authentication and admin status
-  if (!isCheckingAdmin) {
-    if (currentUser && isAdmin) {
-      return <Navigate to="/admin" replace />;
-    }
-    
-    if (currentUser && !isAdmin) {
-      return <Navigate to="/" replace />;
-    }
+  // The admin page does its own permission check
+  if (currentUser) {
+    return <Navigate to="/admin" replace />;
   }
   
   const handleLogin = async (e: React.FormEvent) => {
@@ -82,8 +48,7 @@ const Login = () => {
         return;
       }
       
-      // The auth state change listener will handle updating the store
-      toast.success('Login successful');
+      // The auth state change listener checks for admin access, then updates the store
     } catch (error) {
       console.error('Login error:', error);
       toast.error('An unexpected error occurred');
@@ -92,26 +57,12 @@ const Login = () => {
     }
   };
   
-  // Show loading state while checking admin status
-  if (isCheckingAdmin) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen p-4">
-        <div className="p-6 rounded-lg max-w-md text-center">
-          <h2 className="text-xl font-semibold mb-2">Verifying access...</h2>
-          <div className="mt-4 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary"></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-  
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/10 px-4">
       <div className="w-full max-w-md p-8 space-y-8 bg-card rounded-xl shadow-lg border">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">Login or create an account</h1>
-          <p className="text-muted-foreground mt-2">Gain access to extra features!</p>
+          <h1 className="text-2xl font-bold">Admin login</h1>
+          <p className="text-muted-foreground mt-2">Public accounts aren't open yet.</p>
         </div>
         
         <form onSubmit={handleLogin} className="space-y-6">
