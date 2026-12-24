@@ -12,12 +12,14 @@ type VoteRow = {
 
 type TrackMetadata = {
   id: string
+  scheduled_album_id: string
   spotify_track_id: string
   track_number: number
 }
 
 type VoteAggregate = {
   scheduledTrackId: string
+  scheduledAlbumId: string
   spotifyTrackId: string
   trackNumber: number
   voteCount: number
@@ -46,6 +48,12 @@ type WeeklyChampionWrite = {
   voteCount: number
 }
 
+type WeeklyAlbumWrite = {
+  scheduledAlbumId: string
+  finalRank: number
+  score: number
+}
+
 type Logger = {
   info: (...args: unknown[]) => void
   warn: (...args: unknown[]) => void
@@ -68,6 +76,11 @@ type ResolverDeps = {
     weekStartDate: string,
     tracks: WeeklyChampionWrite[],
   ) => Promise<void>
+  replaceWeeklyAlbumRankings: (
+    weekStartDate: string,
+    albums: WeeklyAlbumWrite[],
+  ) => Promise<void>
+  addStarterLikes: (date: string) => Promise<number>
   fetchStreamCounts: (trackIds: string[]) => Promise<Map<string, number> | null>
 }
 
@@ -91,6 +104,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
 }
+
+const VOTE_PAGE_SIZE = 1000
 
 const DEFAULT_RAPIDAPI_STREAM_COUNT_ENDPOINT =
   "https://spotify-stream-count.p.rapidapi.com/v1/spotify/tracks/{trackId}/streams/current"
@@ -371,6 +386,7 @@ async function buildVoteAggregates(
 
     aggregates.push({
       scheduledTrackId: trackId,
+      scheduledAlbumId: metadata.scheduled_album_id,
       spotifyTrackId: metadata.spotify_track_id,
       trackNumber: metadata.track_number,
       voteCount: voteCountsByTrack.get(trackId) ?? 0,
@@ -494,7 +510,39 @@ function rankTopTracks(
   return [...aggregates].sort(sortVoteAggregates).slice(0, limit)
 }
 
-function getWeekdayDatesForSaturday(runDate: Date): string[] {
+const ALBUM_SCORE_SONGS = 5
+
+// An album scores the likes on its five most liked songs, so a long album
+// doesn't outrank a short one just by having more songs. dailyAggregates runs
+// Monday to Friday, and a tie goes to the album featured earlier in the week.
+export function rankWeeklyAlbums(
+  dailyAggregates: VoteAggregate[][],
+): WeeklyAlbumWrite[] {
+  const scores = new Map<string, number>()
+
+  for (const aggregates of dailyAggregates) {
+    const songsCounted = new Map<string, number>()
+    for (const track of [...aggregates].sort(sortVoteAggregates)) {
+      const albumId = track.scheduledAlbumId
+      const counted = songsCounted.get(albumId) ?? 0
+      if (counted >= ALBUM_SCORE_SONGS) continue
+
+      songsCounted.set(albumId, counted + 1)
+      scores.set(albumId, (scores.get(albumId) ?? 0) + track.voteCount)
+    }
+  }
+
+  return [...scores.entries()]
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 5)
+    .map(([scheduledAlbumId, score], index) => ({
+      scheduledAlbumId,
+      finalRank: index + 1,
+      score,
+    }))
+}
+
+function getWeekdayDates(runDate: Date): string[] {
   const weekStartDate = parseIsoDate(getWeekStartDate(runDate))
   if (!weekStartDate) {
     return []
@@ -528,7 +576,7 @@ export async function runWeekendResolver(input: {
     const daySummaries: SaturdayDaySummary[] = []
     let totalWritten = 0
 
-    for (const sourceDate of getWeekdayDatesForSaturday(runDate)) {
+    for (const sourceDate of getWeekdayDates(runDate)) {
       const dayAggregates = await buildVoteAggregates(sourceDate, deps, logger)
       const winners = await selectSaturdayWinners(
         dayAggregates,
@@ -595,6 +643,18 @@ export async function runWeekendResolver(input: {
 
   await deps.replaceWeeklyChampions(weekStartDate, writes)
 
+  // Champions are filed under the Monday they start showing. Albums are filed
+  // under the Monday of the week they were featured.
+  const endedWeek = addUtcDays(runDate, -7)
+  const dailyAggregates: VoteAggregate[][] = []
+  for (const date of getWeekdayDates(endedWeek)) {
+    dailyAggregates.push(await buildVoteAggregates(date, deps, logger))
+  }
+  await deps.replaceWeeklyAlbumRankings(
+    getWeekStartDate(endedWeek),
+    rankWeeklyAlbums(dailyAggregates),
+  )
+
   return {
     phase,
     weekStartDate,
@@ -617,19 +677,31 @@ function createSupabaseDeps(
 
   return {
     listVotesForDate: async (scheduledDate) => {
-      const { data, error } = await supabase
-        .from("song_votes")
-        .select("scheduled_track_id")
-        .eq("scheduled_date", scheduledDate)
-        .not("scheduled_track_id", "is", null)
+      // Supabase returns at most 1,000 rows per request, and starter likes can
+      // take a day past that.
+      const votes: VoteRow[] = []
 
-      if (error) {
-        throw new Error(
-          `Failed to list song_votes for ${scheduledDate}: ${error.message}`,
-        )
+      while (true) {
+        const { data, error } = await supabase
+          .from("song_votes")
+          .select("scheduled_track_id")
+          .eq("scheduled_date", scheduledDate)
+          .not("scheduled_track_id", "is", null)
+          .order("id")
+          .range(votes.length, votes.length + VOTE_PAGE_SIZE - 1)
+
+        if (error) {
+          throw new Error(
+            `Failed to list song_votes for ${scheduledDate}: ${error.message}`,
+          )
+        }
+
+        if (!data || data.length === 0) {
+          return votes
+        }
+
+        votes.push(...(data as VoteRow[]))
       }
-
-      return (data ?? []) as VoteRow[]
     },
     listTrackMetadata: async (trackIds) => {
       if (trackIds.length === 0) {
@@ -638,7 +710,7 @@ function createSupabaseDeps(
 
       const { data, error } = await supabase
         .from("scheduled_album_tracks")
-        .select("id, spotify_track_id, track_number")
+        .select("id, scheduled_album_id, spotify_track_id, track_number")
         .in("id", trackIds)
 
       if (error) {
@@ -755,6 +827,51 @@ function createSupabaseDeps(
         )
       }
     },
+    replaceWeeklyAlbumRankings: async (weekStartDate, albums) => {
+      const { error: deleteError } = await supabase
+        .from("weekly_album_rankings")
+        .delete()
+        .eq("week_start_date", weekStartDate)
+
+      if (deleteError) {
+        throw new Error(
+          `Failed to clear weekly album rankings for ${weekStartDate}: ${deleteError.message}`,
+        )
+      }
+
+      if (albums.length === 0) {
+        return
+      }
+
+      const { error: upsertError } = await supabase
+        .from("weekly_album_rankings")
+        .upsert(
+          albums.map((album) => ({
+            week_start_date: weekStartDate,
+            scheduled_album_id: album.scheduledAlbumId,
+            final_rank: album.finalRank,
+            score: album.score,
+          })),
+          { onConflict: "week_start_date,final_rank" },
+        )
+
+      if (upsertError) {
+        throw new Error(
+          `Failed to upsert weekly album rankings for ${weekStartDate}: ${upsertError.message}`,
+        )
+      }
+    },
+    addStarterLikes: async (date) => {
+      const { data, error } = await supabase.rpc("add_starter_likes", {
+        p_date: date,
+      })
+
+      if (error) {
+        throw new Error(`Failed to add starter likes for ${date}: ${error.message}`)
+      }
+
+      return (data ?? 0) as number
+    },
     fetchStreamCounts: async (trackIds) => {
       if (!rapidApiKey) {
         return null
@@ -834,7 +951,11 @@ export async function handleResolveWeekendBracket(
       logger: console,
     })
 
-    return jsonResponse({ success: true, ...result })
+    // Runs after the resolver so that Saturday's bracket and Sunday's finalists
+    // exist before they get their likes.
+    const starterLikesAdded = await deps.addStarterLikes(formatIsoDate(runDate))
+
+    return jsonResponse({ success: true, ...result, starterLikesAdded })
   } catch (error) {
     console.error("resolve-weekend-bracket failed", error)
     return jsonResponse(

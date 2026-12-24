@@ -27,6 +27,7 @@ function createQueryBuilder(result: QueryResult) {
     eq: ReturnType<typeof vi.fn>;
     lt: ReturnType<typeof vi.fn>;
     order: ReturnType<typeof vi.fn>;
+    limit: ReturnType<typeof vi.fn>;
     in: ReturnType<typeof vi.fn>;
     then: (resolve: (value: QueryResult) => unknown) => Promise<unknown>;
     catch: (reject: (reason: unknown) => unknown) => Promise<unknown>;
@@ -37,6 +38,7 @@ function createQueryBuilder(result: QueryResult) {
     eq: vi.fn(() => builder),
     lt: vi.fn(() => builder),
     order: vi.fn(() => builder),
+    limit: vi.fn(() => builder),
     in: vi.fn(() => builder),
     then: (resolve: (value: QueryResult) => unknown) =>
       Promise.resolve(result).then(resolve),
@@ -350,5 +352,28 @@ describe('useWeekendStore', () => {
     expect(tracks).toEqual([]);
     expect(useWeekendStore.getState().isLoadingBracket).toBe(false);
     expect(useWeekendStore.getState().bracketError).toBe('db unavailable');
+  });
+
+  it('returns only the latest finished week of albums', async () => {
+    const row = (week: string, rank: number) => ({
+      week_start_date: week,
+      scheduled_album_id: `${week}-${rank}`,
+      final_rank: rank,
+      score: 100 - rank,
+      scheduled_albums: { album_name: 'Album', artist_name: 'Artist', artwork_url: 'cover.jpg' },
+    });
+    queueFromResults([
+      { data: [row('2026-03-02', 1), row('2026-03-02', 2), row('2026-02-23', 1)], error: null },
+    ]);
+
+    const albums = await useWeekendStore.getState().fetchWeeklyAlbums('2026-03-10');
+
+    expect(albums.map((album) => album.scheduledAlbumId)).toEqual(['2026-03-02-1', '2026-03-02-2']);
+  });
+
+  it('returns no albums before the first week has finished', async () => {
+    queueFromResults([{ data: [], error: null }]);
+
+    expect(await useWeekendStore.getState().fetchWeeklyAlbums('2026-03-04')).toEqual([]);
   });
 });

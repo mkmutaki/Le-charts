@@ -20,6 +20,30 @@ export interface WeeklyChampion {
   artworkUrl: string | null;
 }
 
+export interface WeeklyAlbum {
+  weekStartDate: string;
+  scheduledAlbumId: string;
+  finalRank: number;
+  score: number;
+  albumName: string;
+  artistName: string;
+  artworkUrl: string;
+}
+
+type JoinedAlbumRow = {
+  album_name: string;
+  artist_name: string;
+  artwork_url: string;
+};
+
+type WeeklyAlbumRow = {
+  week_start_date: string;
+  scheduled_album_id: string;
+  final_rank: number;
+  score: number;
+  scheduled_albums: JoinedAlbumRow | JoinedAlbumRow[] | null;
+};
+
 type JoinedTrackRow = {
   id: string;
   scheduled_album_id: string;
@@ -58,6 +82,7 @@ interface WeekendState extends BaseState {
   bracketTracks: ScheduledSong[];
   sundayFinalists: ScheduledSong[];
   weeklyChampions: WeeklyChampion[];
+  weeklyAlbums: WeeklyAlbum[];
   currentBracketDate: string | null;
   currentSundayDate: string | null;
   currentChampionWeekStart: string | null;
@@ -80,6 +105,7 @@ interface WeekendState extends BaseState {
     date?: string,
     options?: { force?: boolean }
   ) => Promise<WeeklyChampion[]>;
+  fetchWeeklyAlbums: (date?: string) => Promise<WeeklyAlbum[]>;
   clearWeekendVotingData: () => void;
 }
 
@@ -137,6 +163,7 @@ export const useWeekendStore = createBaseStore<WeekendState>(
     bracketTracks: [],
     sundayFinalists: [],
     weeklyChampions: [],
+    weeklyAlbums: [],
     currentBracketDate: null,
     currentSundayDate: null,
     currentChampionWeekStart: null,
@@ -379,6 +406,52 @@ export const useWeekendStore = createBaseStore<WeekendState>(
 
         return [];
       }
+    },
+
+    /** The most recent finished week's albums, as of the given date. */
+    fetchWeeklyAlbums: async (date?: string) => {
+      const weekStartDate = getWeekStartDateForLocalDate(date || getLocalDateString());
+
+      const { data, error } = await supabase
+        .from('weekly_album_rankings')
+        .select(
+          'week_start_date,scheduled_album_id,final_rank,score,scheduled_albums(album_name,artist_name,artwork_url)'
+        )
+        .lt('week_start_date', weekStartDate)
+        .order('week_start_date', { ascending: false })
+        .order('final_rank', { ascending: true })
+        .limit(5);
+
+      if (error) {
+        console.error('Error fetching weekly albums:', error);
+        return get().weeklyAlbums;
+      }
+
+      const rows = (data ?? []) as unknown as WeeklyAlbumRow[];
+      const albums = rows
+        // A short week leaves room for rows from the week before.
+        .filter((row) => row.week_start_date === rows[0].week_start_date)
+        .flatMap((row) => {
+          const album = Array.isArray(row.scheduled_albums)
+            ? row.scheduled_albums[0]
+            : row.scheduled_albums;
+          if (!album) return [];
+
+          return [
+            {
+              weekStartDate: row.week_start_date,
+              scheduledAlbumId: row.scheduled_album_id,
+              finalRank: row.final_rank,
+              score: row.score,
+              albumName: album.album_name,
+              artistName: album.artist_name,
+              artworkUrl: album.artwork_url,
+            },
+          ];
+        });
+
+      set({ weeklyAlbums: albums });
+      return albums;
     },
 
     clearWeekendVotingData: () => {

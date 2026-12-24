@@ -7,6 +7,7 @@ import {
 
 type TestTrack = {
   id: string
+  albumId: string
   spotifyId: string
   trackNumber: number
 }
@@ -63,8 +64,9 @@ function createTrack(
   id: string,
   spotifyId: string,
   trackNumber: number,
+  albumId = "album-1",
 ): TestTrack {
-  return { id, spotifyId, trackNumber }
+  return { id, albumId, spotifyId, trackNumber }
 }
 
 function createMockResolverDeps(options?: {
@@ -77,6 +79,7 @@ function createMockResolverDeps(options?: {
   const trackMap = new Map(
     tracks.map((track) => [track.id, {
       id: track.id,
+      scheduled_album_id: track.albumId,
       spotify_track_id: track.spotifyId,
       track_number: track.trackNumber,
     }]),
@@ -99,6 +102,12 @@ function createMockResolverDeps(options?: {
     voteCount: number
   }>>()
 
+  const albumsByWeek = new Map<string, Array<{
+    scheduledAlbumId: string
+    finalRank: number
+    score: number
+  }>>()
+
   const deps = {
     listVotesForDate: async (date: string) =>
       (votesByDate.get(date) ?? []).map((scheduledTrackId) => ({
@@ -107,7 +116,7 @@ function createMockResolverDeps(options?: {
     listTrackMetadata: async (trackIds: string[]) =>
       trackIds
         .map((id) => trackMap.get(id))
-        .filter((row): row is { id: string; spotify_track_id: string; track_number: number } =>
+        .filter((row): row is { id: string; scheduled_album_id: string; spotify_track_id: string; track_number: number } =>
           Boolean(row)
         ),
     replaceWeekendBracketDay: async (
@@ -142,6 +151,17 @@ function createMockResolverDeps(options?: {
     ) => {
       championsByWeek.set(weekStartDate, tracksToWrite)
     },
+    replaceWeeklyAlbumRankings: async (
+      weekStartDate: string,
+      albumsToWrite: Array<{
+        scheduledAlbumId: string
+        finalRank: number
+        score: number
+      }>,
+    ) => {
+      albumsByWeek.set(weekStartDate, albumsToWrite)
+    },
+    addStarterLikes: async () => 0,
     fetchStreamCounts: async (spotifyTrackIds: string[]) => {
       if (!options || options.streamCountMapBySpotifyId === null) {
         return null
@@ -164,6 +184,7 @@ function createMockResolverDeps(options?: {
     weekendRowsByKey,
     sundayRowsByWeek,
     championsByWeek,
+    albumsByWeek,
   }
 }
 
@@ -483,4 +504,36 @@ Deno.test("weekday phases return no-op and perform no writes", async () => {
   assertEquals(weekendRowsByKey.size, 0)
   assertEquals(sundayRowsByWeek.size, 0)
   assertEquals(championsByWeek.size, 0)
+})
+
+Deno.test("monday phase ranks the ended week's albums by their five most liked songs", async () => {
+  const votesByDate = new Map<string, string[]>()
+  const shortAlbum = [1, 2, 3].map((n) => createTrack(`short-${n}`, `sp-short-${n}`, n, "short"))
+  const longAlbum = Array.from({ length: 20 }, (_, i) =>
+    createTrack(`long-${i}`, `sp-long-${i}`, i + 1, "long"))
+  const nextWeek = createTrack("next", "sp-next", 1, "next-week")
+
+  // 3 songs x 10 likes = 30, against 20 songs x 4 likes = 80, of which 5 count.
+  shortAlbum.forEach((track) => addVotes(votesByDate, "2026-03-02", track.id, 10))
+  longAlbum.forEach((track) => addVotes(votesByDate, "2026-03-04", track.id, 4))
+  addVotes(votesByDate, "2026-03-09", nextWeek.id, 50)
+  // Weekend likes decide the champion songs, not the albums.
+  addVotes(votesByDate, "2026-03-07", longAlbum[0].id, 90)
+
+  const { deps, albumsByWeek } = createMockResolverDeps({
+    votesByDate,
+    tracks: [...shortAlbum, ...longAlbum, nextWeek],
+  })
+
+  await runWeekendResolver({
+    runDate: dateFromIso("2026-03-09"),
+    deps,
+    rapidApiKey: null,
+    logger: console,
+  })
+
+  const albums = albumsByWeek.get("2026-03-02") ?? []
+  assertArrayEquals(albums.map((a) => a.scheduledAlbumId), ["short", "long"])
+  assertArrayEquals(albums.map((a) => a.score), [30, 20])
+  assertArrayEquals(albums.map((a) => a.finalRank), [1, 2])
 })

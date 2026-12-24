@@ -76,6 +76,7 @@ export type Database = {
           artwork_url: string | null
           preview_url: string | null
           spotify_url: string | null
+          popularity: number | null
           created_at: string
         }
         Insert: {
@@ -89,6 +90,7 @@ export type Database = {
           artwork_url?: string | null
           preview_url?: string | null
           spotify_url?: string | null
+          popularity?: number | null
           created_at?: string
         }
         Update: {
@@ -102,6 +104,7 @@ export type Database = {
           artwork_url?: string | null
           preview_url?: string | null
           spotify_url?: string | null
+          popularity?: number | null
           created_at?: string
         }
         Relationships: [
@@ -120,6 +123,7 @@ export type Database = {
           id: number
           ip_address: string | null
           is_bot: boolean
+          is_starter: boolean
           vote_date: string | null
           voted_at: string | null
           scheduled_date: string | null
@@ -130,6 +134,7 @@ export type Database = {
           id?: number
           ip_address?: string | null
           is_bot?: boolean
+          is_starter?: boolean
           vote_date?: string | null
           voted_at?: string | null
           scheduled_date?: string | null
@@ -140,6 +145,7 @@ export type Database = {
           id?: number
           ip_address?: string | null
           is_bot?: boolean
+          is_starter?: boolean
           vote_date?: string | null
           voted_at?: string | null
           scheduled_date?: string | null
@@ -151,6 +157,65 @@ export type Database = {
             columns: ["scheduled_track_id"]
             isOneToOne: false
             referencedRelation: "scheduled_album_tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      starter_like_settings: {
+        Row: {
+          id: boolean
+          enabled: boolean
+          min_likes: number
+          max_likes: number
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          enabled?: boolean
+          min_likes?: number
+          max_likes?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          enabled?: boolean
+          min_likes?: number
+          max_likes?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      weekly_album_rankings: {
+        Row: {
+          id: string
+          week_start_date: string
+          scheduled_album_id: string
+          final_rank: number
+          score: number
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          week_start_date: string
+          scheduled_album_id: string
+          final_rank: number
+          score?: number
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          week_start_date?: string
+          scheduled_album_id?: string
+          final_rank?: number
+          score?: number
+          created_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekly_album_rankings_scheduled_album_id_fkey"
+            columns: ["scheduled_album_id"]
+            isOneToOne: false
+            referencedRelation: "scheduled_albums"
             referencedColumns: ["id"]
           },
         ]
@@ -181,6 +246,10 @@ export type Database = {
       add_bot_votes: {
         Args: { p_track_id: string; p_scheduled_date: string; p_count: number }
         Returns: undefined
+      }
+      add_starter_likes: {
+        Args: { p_date: string }
+        Returns: number
       }
       get_album_for_date: {
         Args: { target_date: string }
