@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import { Music, X } from 'lucide-react';
+import { useAuthStore } from '@/lib/stores/useAuthStore';
 
 interface WelcomeOverlayProps {
   onDismiss: () => void;
@@ -12,7 +12,7 @@ interface WelcomeOverlayProps {
 const WelcomeOverlay = ({ onDismiss, onComplete }: WelcomeOverlayProps) => {
   const navigate = useNavigate();
   const [isVisible, setIsVisible] = useState(true);
-  const [loginButtonState, setLoginButtonState] = useState({ isShaking: false, isFlashing: false });
+  const isLoggedIn = useAuthStore((state) => state.currentUser !== null);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -33,19 +33,6 @@ const WelcomeOverlay = ({ onDismiss, onComplete }: WelcomeOverlayProps) => {
       onComplete();
       onDismiss();
     }, 300);
-  };
-
-  const handleDisabledButtonClick = (buttonType: 'login') => {
-    setLoginButtonState({ isShaking: true, isFlashing: true });
-    
-    setTimeout(() => {
-      setLoginButtonState({ isShaking: false, isFlashing: false });
-    }, 600);
-  };
-
-  const shakeAnimation = {
-    x: [0, -10, 10, -10, 10, 0],
-    transition: { duration: 0.6 }
   };
 
   return (
@@ -99,18 +86,13 @@ const WelcomeOverlay = ({ onDismiss, onComplete }: WelcomeOverlayProps) => {
               transition={{ delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 mb-8"
             >
-              <motion.div
-                animate={loginButtonState.isShaking ? shakeAnimation : {}}
+              <Button
+                onClick={() => handleNavigate(isLoggedIn ? '/admin' : '/login')}
+                className="px-14 py-3 text-md font-medium bg-gray-100 border-2 border-solid hover:bg-gray-800 hover:text-gray-100 text-black rounded-full transition-all duration-200 transform hover:scale-105"
+                size="lg"
               >
-                <Button
-                  // onClick={() => handleNavigate('/login')}
-                  onClick={() => handleDisabledButtonClick('login')}
-                  className={`px-14 py-3 text-md font-medium bg-gray-100 border-2 border-solid hover:bg-gray-800 hover:text-gray-100 text-black rounded-full transition-all duration-200 transform hover:scale-105 ${loginButtonState.isFlashing ? 'ring-2 ring-red-500' : ''}`}
-                  size="lg"
-                >
-                  Log in
-                </Button>
-              </motion.div>
+                {isLoggedIn ? 'Dashboard' : 'Log in'}
+              </Button>
 
               <Button
                 onClick={() => handleNavigate('/')}

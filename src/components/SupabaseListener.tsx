@@ -14,6 +14,7 @@ export const SupabaseListener = () => {
   const initialCheckDone = useRef(false);
   const processingRef = useRef(false);
   const fetchSongsRef = useRef(false);
+  const rejectedRef = useRef(false);
   
   // Add timestamp tracking for requests
   const lastFetchTimestamps = useRef({
@@ -51,9 +52,17 @@ export const SupabaseListener = () => {
         return;
       }
       
+      // Accounts aren't open to the public yet, so only admins stay logged in.
+      if (!isAdmin) {
+        rejectedRef.current = true;
+        await supabase.auth.signOut({ scope: 'local' });
+        toast.error('Only admins can log in right now');
+        return;
+      }
+      
       const newUserState = {
         id: user.id,
-        isAdmin: Boolean(isAdmin)
+        isAdmin: true
       };
       
       // Update the user in all stores that need it
@@ -131,9 +140,16 @@ export const SupabaseListener = () => {
           return;
         }
         
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session }, error } = await supabase.auth.getSession();
         
         if (!session) {
+          // The stores remember the last user, even after their session has ended
+          if (!error) {
+            setCurrentUser(null);
+            setSongStoreUser(null);
+            setVotingStoreUser(null);
+          }
+          
           // For anonymous users, fetch voted track for today if not throttled
           const today = getLocalDateString();
           if (!shouldThrottleRequest('votes')) {
@@ -179,7 +195,9 @@ export const SupabaseListener = () => {
           setCurrentUser(null);
           setSongStoreUser(null);
           setVotingStoreUser(null);
-          toast.info('Signed out');
+          if (!rejectedRef.current) toast.info('Signed out');
+          rejectedRef.current = false;
+          processingRef.current = false; // so the next login isn't skipped
           
           // Reset fetch tracker and fetch songs once after signout
           fetchSongsRef.current = false;
