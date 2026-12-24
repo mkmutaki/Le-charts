@@ -27,3 +27,7 @@ supabase/migrations
 *.njsproj
 *.sln
 *.sw?
+
+# Working notes. READMEs stay in the repo.
+*.md
+!README.md
