@@ -57,6 +57,7 @@ async function createDatabase() {
   await db.query(scheduling.slice(scheduling.indexOf('-- Function to get album for a specific date')));
   await db.query(read('../src/lib/stores/rpc-functions.sql'));
   await db.query(read('../supabase/migrations/20261223000000_weekly_albums_and_starter_likes.sql'));
+  await db.query(read('../supabase/migrations/20261224000000_fix_starter_like_admin_policies.sql'));
   await db.query('UPDATE starter_like_settings SET enabled = true');
   return db;
 }
